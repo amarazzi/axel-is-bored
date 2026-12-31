@@ -26,7 +26,8 @@ export interface Project {
   description: string;
   description_en?: string;
   techStack: TechTag[];
-  githubUrl: string;
+  // Sin definir si el repo es privado: no se muestra el link al código.
+  githubUrl?: string;
   liveUrl?: string;
   screenshotPath?: string;
   status: "active" | "wip" | "archived";

@@ -127,15 +127,17 @@ export function ProjectDetailContent({ project }: { project: Project }) {
           style={{ borderTop: "1px solid var(--theme-border)", paddingTop: "1.5rem" }}
         >
           <div className="flex flex-wrap items-center gap-6">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ff-link-muted"
-              style={{ fontSize: "0.7rem" }}
-            >
-              {t["projects.code"]}
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ff-link-muted"
+                style={{ fontSize: "0.7rem" }}
+              >
+                {t["projects.code"]}
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

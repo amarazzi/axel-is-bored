@@ -62,7 +62,8 @@ public/
 
 ### Proyectos
 - Agregar en `src/data/projects.ts` siguiendo la estructura existente
-- Campos requeridos: `id`, `name`, `tagline`, `tagline_en`, `description`, `description_en`, `techStack`, `githubUrl`, `status`, `year`, `body`, `body_en`
+- Campos requeridos: `id`, `name`, `tagline`, `tagline_en`, `description`, `description_en`, `techStack`, `status`, `year`, `body`, `body_en`
+- `githubUrl` opcional (omitirlo si el repo es privado) y `liveUrl` opcional (link "ver en vivo")
 - `screenshotPath` opcional → poner la imagen en `public/screenshots/`
 - Los párrafos del `body` soportan HTML básico (`<em>`, `<strong>`) gracias a `dangerouslySetInnerHTML`
 

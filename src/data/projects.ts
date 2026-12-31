@@ -2,6 +2,106 @@ import { Project } from "@/types/project";
 
 export const projects: Project[] = [
   {
+    id: "ubicate",
+    name: "ubicate",
+    tagline: "Una web para aprender dónde quedan todos los países del mundo. Y que no se te olvide al mes.",
+    tagline_en: "A website to learn where every country in the world is. And still remember it a month later.",
+    description:
+      "Una web para aprender dónde quedan los 197 países del mundo. El mapa te marca uno y vos escribís cuál es. Si le errás por un continente, te lo hace saber.",
+    description_en:
+      "A website to learn where the world's 197 countries are. The map highlights one and you type its name. If you're off by a continent, it lets you know. In Spanish only, for now.",
+    techStack: ["TypeScript", "Vite", "D3", "Supabase"],
+    liveUrl: "https://ubicate.axelmarazzi.com",
+    screenshotPath: "/screenshots/ubicate.png",
+    status: "wip",
+    year: 2026,
+    body: [
+      {
+        type: "paragraph",
+        text: "Quería aprender dónde estaban todos los países del mundo. No reconocerlos entre cuatro opciones: que me marques cualquiera en el mapa y poder decirte cuál es. Así nace <a href=\"https://ubicate.axelmarazzi.com\">ubicate</a>.",
+      },
+      {
+        type: "heading",
+        text: "Cómo funciona",
+      },
+      {
+        type: "paragraph",
+        text: "El mapa marca un país y vos escribís el nombre. Si acertás, seguís. Si le errás, te muestra dónde queda el que dijiste y a cuántos kilómetros estabas. Y si le errás por un continente, te dice lo que te diría cualquiera: <em>ubicate</em>.",
+      },
+      {
+        type: "paragraph",
+        text: "Lo que fallás vuelve un rato después y lo que acertás vuelve cada vez más espaciado. Un país queda ubicado recién cuando lo nombrás bien después de un mes sin verlo. No se puede apurar.",
+      },
+      {
+        type: "heading",
+        text: "Sus features",
+      },
+      {
+        type: "list",
+        items: [
+          "197 países: los 193 de la ONU, más Vaticano, Palestina, Kosovo y Taiwán.",
+          "Tu progreso es el mapa: se va pintando a medida que aprendés y se raya cuando toca repasar.",
+          "Perdona tildes, errores de tipeo chicos y variantes: Holanda vale por Países Bajos.",
+          "Por región: podés practicar solo Sudamérica, los Balcanes o la que más te cueste.",
+          "Modo difícil: solo la silueta del país, sin mapa alrededor.",
+          "Cuenta opcional, con un código por mail, para seguir en otro dispositivo. Sin cuenta se juega igual.",
+          "Sin vidas, monedas, rachas ni rankings.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Por qué existe",
+      },
+      {
+        type: "paragraph",
+        text: "Porque quería saber dónde queda cada país y no olvidármelo al mes. Los juegos de geografía entretienen, pero yo quería aprender.",
+      },
+    ],
+    body_en: [
+      {
+        type: "paragraph",
+        text: "I wanted to learn where every country in the world was. Not to recognize them among four options: you point at any of them on the map and I can tell you which one it is. That's how <a href=\"https://ubicate.axelmarazzi.com\">ubicate</a> was born.",
+      },
+      {
+        type: "heading",
+        text: "How it works",
+      },
+      {
+        type: "paragraph",
+        text: "The map highlights a country and you type its name. If you get it right, you move on. If you get it wrong, it shows you where the one you said is and how many kilometers off you were. And if you're off by a continent, it tells you what any Argentine would: <em>ubicate</em>, which means both “find your place” and “get a grip”.",
+      },
+      {
+        type: "paragraph",
+        text: "What you miss comes back a little later, and what you get right comes back at longer and longer intervals. A country only counts as learned once you name it correctly after a month without seeing it. There's no rushing it.",
+      },
+      {
+        type: "heading",
+        text: "Features",
+      },
+      {
+        type: "list",
+        items: [
+          "197 countries: the 193 UN members, plus Vatican City, Palestine, Kosovo and Taiwan.",
+          "Your progress is the map: it fills with color as you learn and gets striped when it's time to review.",
+          "It forgives accents, small typos and name variants.",
+          "By region: practice just South America, the Balkans or whichever one you struggle with.",
+          "Hard mode: just the country's outline, with no map around it.",
+          "Optional account, with a code sent by email, to continue on another device. You can play without one.",
+          "No lives, coins, streaks or rankings.",
+          "In Spanish only, for now.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Why it exists",
+      },
+      {
+        type: "paragraph",
+        text: "Because I wanted to know where every country is and not forget it a month later. Geography games are fun, but I wanted to learn.",
+      },
+    ],
+  },
+  {
     id: "spotty",
     name: "spotty",
     tagline: "Un cliente de Spotify que vive en tu terminal y es tan lindo que te va a hacer escuchar más música que nunca.",
