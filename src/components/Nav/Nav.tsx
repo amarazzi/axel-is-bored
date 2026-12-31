@@ -18,7 +18,7 @@ export function Nav() {
   const links = [
     { label: t["nav.about"], href: "/about" },
     { label: t["nav.observando"], href: "/observando" },
-    { label: t["nav.cositas"], href: "/cositas" },
+    { label: t["nav.recs"], href: "/recomendaciones" },
     { label: t["nav.projects"], href: "/projects" },
   ];
 

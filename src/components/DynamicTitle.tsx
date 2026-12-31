@@ -17,8 +17,8 @@ export function DynamicTitle() {
       document.title = t["meta.title.projects"];
     } else if (pathname === "/observando") {
       document.title = t["meta.title.observando"];
-    } else if (pathname === "/cositas") {
-      document.title = t["meta.title.cositas"];
+    } else if (pathname === "/recomendaciones") {
+      document.title = t["meta.title.recs"];
     }
   }, [pathname, t]);
 

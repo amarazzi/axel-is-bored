@@ -27,7 +27,7 @@ src/lib/
   goodreads.ts    → fetching del libro que se está leyendo y de los leídos (widget público, el RSS ya no existe)
   letterboxd.ts   → fetching de películas/series vistas desde el RSS de Letterboxd
   cositas.ts      → fetching/push/remove de items de cositas (Redis, incluye libros)
-  feed.ts         → agrega cositas (incluye libros) + películas/series en un solo FeedItem[] (ver src/types/feed.ts)
+  feed.ts         → agrega libros + películas/series en un solo FeedItem[] (ver src/types/feed.ts)
 src/data/
   projects.ts     → datos de proyectos (agregar proyectos acá)
   posts.ts        → posts de fallback si falla el RSS
@@ -54,12 +54,12 @@ extension/        → extensión de Chrome (MV3) para compartir cositas (ver ext
 - Para inline styles usar `var(--theme-border)`, etc.
 - **No hardcodear colores** — todo pasa por el sistema de temas
 
-### Libros (dentro del feed de cositas)
+### Libros (dentro del feed de recomendaciones)
 - Los libros **no viven en el repo**: son un tipo más de cosita (`type: "book"` en `src/types/stuff.ts`), guardados en Redis igual que quotes/links/etc. — se agregan desde la extensión de Chrome (botón "📖 agregar libro") o solos desde Goodreads, nunca editando código
-- **Sincronización con Goodreads** (`syncGoodreadsBooks` en `src/lib/cositas.ts`): al visitar `/cositas` (máx. una vez cada 15 min) sube los libros del estante "read" que tengan rating y review. No duplica títulos ya cargados. El widget de Goodreads corta las reviews a ~270 caracteres
+- **Sincronización con Goodreads** (`syncGoodreadsBooks` en `src/lib/cositas.ts`): al visitar `/recomendaciones` (máx. una vez cada 15 min) sube los libros del estante "read" que tengan rating y review. No duplica títulos ya cargados. El widget de Goodreads corta las reviews a ~270 caracteres
 - Campos: `title`, `author`, `rating` (1 a 5 de a 0.5), `coverImageUrl` (portada — local `/covers/x.jpg` para los migrados, o data URL subida desde la extensión para los nuevos), y opcionalmente `yearPublished`, `pages`, `review`
 - `date` es la fecha en la que se comparte (se usa para ordenar dentro del feed)
-- No existe más `/recomendaciones`: la ruta redirige a `/cositas`, donde libros y películas/series se ven completos (review + rating) mezclados con el resto de las cositas
+- Se ven en `/recomendaciones`, completos (review + rating) y mezclados con las películas/series
 
 ### Proyectos
 - Agregar en `src/data/projects.ts` siguiendo la estructura existente
@@ -78,14 +78,16 @@ extension/        → extensión de Chrome (MV3) para compartir cositas (ver ext
 - Lógica y UI van en `src/components/`
 - Todos los componentes que usan hooks son `"use client"`
 
-### Cositas
-- `/cositas` es el feed único del sitio: junta los shares de la extensión (Redis, incluye libros) con las películas/series de Letterboxd, ordenados por fecha descendente
-- Tipos de share (extensión) en `src/types/stuff.ts`: `quote` / `link` / `note` / `image` / `video` / `song` / `album` / `book`. Tipo unificado del feed en `src/types/feed.ts` (`FeedItem` = `StuffItem` | `FilmFeedItem`, agrega `film` ya que es la única fuente externa al Redis)
-- `src/lib/feed.ts` (`fetchFeedItems`) hace el `Promise.all` de `fetchStuffItems` + `fetchLetterboxdFilms` y devuelve el array ya ordenado — es lo único que debe llamar `app/cositas/page.tsx`
+### Recomendaciones (ex "cositas")
+- `/recomendaciones` es el feed del sitio: junta los libros (Redis) con las películas/series de Letterboxd, ordenados por fecha descendente. `/cositas` redirige ahí
+- Solo se muestran libros y películas/series. Los demás tipos (quote, link, note, etc.) siguen en Redis y la extensión todavía los puede guardar, pero `fetchFeedItems` los filtra
+- "cositas" sigue siendo el nombre interno: API, clave de Redis, env vars, `src/lib/cositas.ts` y la extensión
+- Tipos de share (extensión) en `src/types/stuff.ts`: `quote` / `link` / `note` / `image` / `video` / `song` / `album` / `book`. Tipo unificado del feed en `src/types/feed.ts` (`FeedItem` = `BookItem` | `FilmFeedItem`, agrega `film` ya que es la única fuente externa al Redis)
+- `src/lib/feed.ts` (`fetchFeedItems`) hace el `Promise.all` de `fetchStuffItems` + `fetchLetterboxdFilms` y devuelve el array ya ordenado — es lo único que debe llamar `app/recomendaciones/page.tsx`
 - `src/lib/cositas.ts` lee de Upstash Redis (`fetchStuffItems`) y cae a `src/data/stuff.ts` si no hay env vars o falla — mismo patrón que el RSS/Goodreads
 - La extensión de Chrome en `extension/` escribe vía `POST /api/cositas` (`src/app/api/cositas/route.ts`), autenticado con header `Authorization: Bearer <COSITAS_API_SECRET>`
-- Los chips de filtro en `CositasContent.tsx` son single-select (mismo mecanismo ARIA tablist/tab que el viejo `TabToggle` de Recomendaciones), nunca multi-select
-- `/cositas` es `dynamic = "force-dynamic"` para reflejar lo compartido al instante, sin redeploy
+- Los chips de filtro en `RecomendacionesContent.tsx` son single-select (mismo mecanismo ARIA tablist/tab que el viejo `TabToggle` de Recomendaciones), nunca multi-select
+- `/recomendaciones` es `dynamic = "force-dynamic"` para reflejar lo compartido al instante, sin redeploy
 - Env vars necesarias en Vercel: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `COSITAS_API_SECRET` — setup completo en `extension/README.md`
 
 ## Cosas que NO tocar sin entender por qué

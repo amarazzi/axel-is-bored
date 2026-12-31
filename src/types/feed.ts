@@ -1,4 +1,4 @@
-import { StuffItem } from "@/types/stuff";
+import { BookItem } from "@/types/stuff";
 import { LetterboxdFilm } from "@/lib/letterboxd";
 
 export interface FilmFeedItem {
@@ -8,6 +8,6 @@ export interface FilmFeedItem {
   film: LetterboxdFilm;
 }
 
-export type FeedItem = StuffItem | FilmFeedItem;
+export type FeedItem = BookItem | FilmFeedItem;
 
 export type FeedItemType = FeedItem["type"];

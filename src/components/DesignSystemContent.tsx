@@ -280,7 +280,7 @@ function Classes({ locale }: { locale: Locale }) {
     },
     {
       name: ".ff-dot-divider",
-      description: { es: "Separador liviano de tres puntos entre ítems de una lista (cositas). Alternativa a .ff-divider cuando la línea larga es demasiado pesada.", en: "Lightweight three-dot separator between list items (cositas). Alternative to .ff-divider when the long line is too heavy." },
+      description: { es: "Separador liviano de tres puntos entre ítems de una lista (recomendaciones). Alternativa a .ff-divider cuando la línea larga es demasiado pesada.", en: "Lightweight three-dot separator between list items (recommendations). Alternative to .ff-divider when the long line is too heavy." },
       demo: (
         <div className="ff-dot-divider">
           <span>·</span>
@@ -291,7 +291,7 @@ function Classes({ locale }: { locale: Locale }) {
     },
     {
       name: ".ff-link-card",
-      description: { es: "Tarjeta con borde para video/song/album (cositas). Se oscurece en hover.", en: "Bordered card for video/song/album (stuff). Darkens on hover." },
+      description: { es: "Tarjeta con borde para video/song/album. Se oscurece en hover. Hoy sin uso en producción.", en: "Bordered card for video/song/album. Darkens on hover. Currently unused in production." },
       demo: (
         <a href="#" className="ff-link-card" style={{ fontSize: "0.72rem" }} onClick={(e) => e.preventDefault()}>
           <div className="flex items-baseline justify-between gap-4">
@@ -496,8 +496,8 @@ function StuffCardDemo({ locale }: { locale: Locale }) {
           <StarsDemo />
           <p className="t-accent2" style={{ fontSize: "0.72rem", fontWeight: 300, lineHeight: 1.6 }}>
             {locale === "en"
-              ? "Book / Film — cover + star rating + review, no border. Lives in the cositas feed; books are shared from the Chrome extension (stored in Redis), films come from Letterboxd."
-              : "Libro / Película — portada + rating de estrellas + review, sin borde. Vive en el feed de cositas; los libros se comparten desde la extensión de Chrome (se guardan en Redis), las películas vienen de Letterboxd."}
+              ? "Book / Film — cover + star rating + review, no border. Lives in the recommendations feed; books come from Goodreads or the Chrome extension (stored in Redis), films come from Letterboxd."
+              : "Libro / Película — portada + rating de estrellas + review, sin borde. Vive en el feed de recomendaciones; los libros vienen de Goodreads o de la extensión de Chrome (se guardan en Redis), las películas vienen de Letterboxd."}
           </p>
         </div>
       </div>
@@ -534,12 +534,12 @@ function Components({ locale }: { locale: Locale }) {
     },
     {
       name: "FilterChips",
-      description: { es: "Chips de filtro single-select con roles ARIA (tablist/tab). Activo: accent + underline. Inactivo: muted. Se usan en el feed de cositas (todo / libros / cine / quotes / música / notas / links / imágenes / videos) — \"cine\" agrupa películas y series, \"música\" agrupa canciones y discos. Misma mecánica que el viejo TabToggle de Recomendaciones, ahora con flex-wrap para más opciones.", en: "Single-select filter chips with ARIA roles (tablist/tab). Active: accent + underline. Inactive: muted. Used in the cositas feed (all / books / film / quotes / music / notes / links / images / videos) — \"film\" groups movies and series, \"music\" groups songs and albums. Same mechanics as the old Recomendaciones TabToggle, now with flex-wrap for more options." },
+      description: { es: "Chips de filtro single-select con roles ARIA (tablist/tab). Activo: accent + underline. Inactivo: muted. Se usan en el feed de recomendaciones (todo / libros / películas y series).", en: "Single-select filter chips with ARIA roles (tablist/tab). Active: accent + underline. Inactive: muted. Used in the recommendations feed (all / books / movies & series)." },
       demo: <TabToggleDemo locale={locale} />,
     },
     {
       name: "StuffCard",
-      description: { es: "Variantes del feed de cositas (quote / link / note / image / video / song / album / book / film). Cada tipo se distingue por estructura, no por color: comilla decorativa, título grande sin caja, marca de punto, imagen con caption, tarjeta con borde + thumbnail/cover cuadrado, o portada + rating de estrellas para libros y películas/series.", en: "Cositas feed item variants (quote / link / note / image / video / song / album / book / film). Each type is distinguished by structure, not color: decorative quote mark, big unboxed title, dot marker, image with caption, bordered card + square thumbnail/cover, or cover + star rating for books and films/series." },
+      description: { es: "Variantes de ítems del feed; en recomendaciones hoy solo se usan book y film (quote / link / note / image / video / song / album / book / film). Cada tipo se distingue por estructura, no por color: comilla decorativa, título grande sin caja, marca de punto, imagen con caption, tarjeta con borde + thumbnail/cover cuadrado, o portada + rating de estrellas para libros y películas/series.", en: "Feed item variants; recommendations currently only uses book and film (quote / link / note / image / video / song / album / book / film). Each type is distinguished by structure, not color: decorative quote mark, big unboxed title, dot marker, image with caption, bordered card + square thumbnail/cover, or cover + star rating for books and films/series." },
       demo: <StuffCardDemo locale={locale} />,
     },
   ];

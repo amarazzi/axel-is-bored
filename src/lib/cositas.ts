@@ -78,7 +78,7 @@ function normalizeTitle(title: string): string {
 }
 
 // Sube a cositas los libros marcados como leídos en Goodreads que ya tengan
-// rating y review. Corre después de responder una visita a /cositas, como
+// rating y review. Corre después de responder una visita a /recomendaciones, como
 // mucho una vez cada 15 minutos. Cada libro se importa una sola vez: si
 // después se borra de cositas no vuelve, y si se edita la review en Goodreads
 // no se actualiza.

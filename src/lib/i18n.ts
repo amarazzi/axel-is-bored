@@ -86,24 +86,17 @@ export interface Translations {
   "observandoPost.readOnSubstack": string;
   "observandoPost.back": string;
 
-  // Cositas
-  "nav.cositas": string;
-  "meta.title.cositas": string;
-  "cositas.title": string;
-  "cositas.subtitle": string;
-  "cositas.empty": string;
-  "cositas.back": string;
-  "cositas.currentlyReading": string;
-  "cositas.noteLabel": string;
-  "cositas.filter.all": string;
-  "cositas.filter.books": string;
-  "cositas.filter.films": string;
-  "cositas.filter.quotes": string;
-  "cositas.filter.music": string;
-  "cositas.filter.notes": string;
-  "cositas.filter.links": string;
-  "cositas.filter.images": string;
-  "cositas.filter.videos": string;
+  // Recomendaciones
+  "nav.recs": string;
+  "meta.title.recs": string;
+  "recs.title": string;
+  "recs.subtitle": string;
+  "recs.empty": string;
+  "recs.back": string;
+  "recs.currentlyReading": string;
+  "recs.filter.all": string;
+  "recs.filter.books": string;
+  "recs.filter.films": string;
 }
 
 const es: Translations = {
@@ -130,7 +123,7 @@ const es: Translations = {
 
   "home.phrases": ["hace cosas", "escribe", "vibecodea", "diseña", "lee", "corre"],
   "home.heroDesc1": "Escribo cómo veo la vida en",
-  "home.heroDesc2": ". Comparto lo que leo, veo y me encuentro por internet en",
+  "home.heroDesc2": ". Comparto lo que leo y veo en",
   "home.heroDesc3": " y vibecodeo pequeñas",
   "home.heroDesc4": ".",
   "home.seeAll": "más entregas →",
@@ -183,23 +176,16 @@ const es: Translations = {
   "observandoPost.readOnSubstack": "leer en substack ↗",
   "observandoPost.back": "← observando",
 
-  "nav.cositas": "cositas",
-  "meta.title.cositas": "axel hace cositas",
-  "cositas.title": "Cositas",
-  "cositas.subtitle": "Frases, canciones, links y cosas que cruce por internet que me parecieron interesantes.",
-  "cositas.empty": "Próximamente.",
-  "cositas.back": "← volver",
-  "cositas.currentlyReading": "Leyendo",
-  "cositas.noteLabel": "nota personal",
-  "cositas.filter.all": "todo",
-  "cositas.filter.books": "libros",
-  "cositas.filter.films": "cine",
-  "cositas.filter.quotes": "quotes",
-  "cositas.filter.music": "música",
-  "cositas.filter.notes": "notas",
-  "cositas.filter.links": "links",
-  "cositas.filter.images": "imágenes",
-  "cositas.filter.videos": "videos",
+  "nav.recs": "recomendaciones",
+  "meta.title.recs": "axel recomienda",
+  "recs.title": "Recomendaciones",
+  "recs.subtitle": "Lo que estuve consumiendo últimamente.",
+  "recs.empty": "Próximamente.",
+  "recs.back": "← volver",
+  "recs.currentlyReading": "Leyendo",
+  "recs.filter.all": "todo",
+  "recs.filter.books": "libros",
+  "recs.filter.films": "películas y series",
 };
 
 const en: Translations = {
@@ -226,7 +212,7 @@ const en: Translations = {
 
   "home.phrases": ["does things", "writes", "vibecodes", "designs", "reads", "runs"],
   "home.heroDesc1": "I write about how I see life in",
-  "home.heroDesc2": ". I share what I read, watch and find online in",
+  "home.heroDesc2": ". I share what I read and watch in",
   "home.heroDesc3": " and vibecode small",
   "home.heroDesc4": ".",
   "home.seeAll": "see more →",
@@ -279,23 +265,16 @@ const en: Translations = {
   "observandoPost.readOnSubstack": "read on substack ↗",
   "observandoPost.back": "← observando",
 
-  "nav.cositas": "stuff",
-  "meta.title.cositas": "axel makes stuff",
-  "cositas.title": "Stuff",
-  "cositas.subtitle": "Quotes, songs, links and things I came across online that I found interesting.",
-  "cositas.empty": "Coming soon.",
-  "cositas.back": "← back",
-  "cositas.currentlyReading": "Reading",
-  "cositas.noteLabel": "personal note",
-  "cositas.filter.all": "all",
-  "cositas.filter.books": "books",
-  "cositas.filter.films": "film",
-  "cositas.filter.quotes": "quotes",
-  "cositas.filter.music": "music",
-  "cositas.filter.notes": "notes",
-  "cositas.filter.links": "links",
-  "cositas.filter.images": "images",
-  "cositas.filter.videos": "videos",
+  "nav.recs": "recommendations",
+  "meta.title.recs": "axel recommends",
+  "recs.title": "Recommendations",
+  "recs.subtitle": "What I've been consuming lately.",
+  "recs.empty": "Coming soon.",
+  "recs.back": "← back",
+  "recs.currentlyReading": "Reading",
+  "recs.filter.all": "all",
+  "recs.filter.books": "books",
+  "recs.filter.films": "movies & series",
 };
 
 export const translations: Record<Locale, Translations> = { es, en };

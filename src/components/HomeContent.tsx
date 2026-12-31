@@ -49,8 +49,8 @@ export function HomeContent({
                   observando
                 </Link>
                 {t["home.heroDesc2"]}{" "}
-                <Link href="/cositas" className="ff-link-yellow">
-                  cositas
+                <Link href="/recomendaciones" className="ff-link-yellow">
+                  {t["nav.recs"]}
                 </Link>
                 {t["home.heroDesc3"]}{" "}
                 <Link href="/projects" className="ff-link-yellow">

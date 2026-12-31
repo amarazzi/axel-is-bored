@@ -1,11 +1,15 @@
 import { fetchStuffItems } from "@/lib/cositas";
 import { fetchLetterboxdFilms } from "@/lib/letterboxd";
 import { FeedItem } from "@/types/feed";
+import { BookItem } from "@/types/stuff";
 
-// Junta los shares de la extensión (Redis, incluye libros) con las
-// películas/series de Letterboxd en un único feed ordenado por fecha descendente.
+// Junta los libros (Redis) con las películas/series de Letterboxd en un único
+// feed ordenado por fecha descendente. El resto de los shares guardados en
+// Redis (quotes, links, música, etc.) no se borra, pero ya no se muestra.
 export async function fetchFeedItems(): Promise<FeedItem[]> {
   const [stuffItems, films] = await Promise.all([fetchStuffItems(), fetchLetterboxdFilms()]);
+
+  const books = stuffItems.filter((item): item is BookItem => item.type === "book");
 
   const filmItems: FeedItem[] = films.map((film) => ({
     id: `film-${film.id}`,
@@ -14,7 +18,7 @@ export async function fetchFeedItems(): Promise<FeedItem[]> {
     film,
   }));
 
-  return [...stuffItems, ...filmItems].sort((a, b) => sortKey(b.date) - sortKey(a.date));
+  return [...books, ...filmItems].sort((a, b) => sortKey(b.date) - sortKey(a.date));
 }
 
 // Letterboxd solo da la fecha sin hora ("2026-06-23", día calendario en

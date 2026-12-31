@@ -295,7 +295,7 @@
     to   { opacity: 1; transform: scale(1); }
   }
 
-  /* Cositas — fade out/in al cambiar de filtro */
+  /* Recomendaciones — fade out/in al cambiar de filtro */
   @keyframes fadeOut {
     from { opacity: 1; }
     to   { opacity: 0; }
@@ -319,7 +319,7 @@
     @keyframes scaleIn { from { opacity: 1; transform: scale(1); } to { opacity: 1; transform: scale(1); } }
   }
 
-  /* Link card — usado en cositas para distinguir un link de una quote/nota */
+  /* Link card — sin uso en producción desde que el feed solo muestra libros y películas/series */
   .ff-link-card {
     display: block;
     border: 1px solid var(--theme-border);
