@@ -1,7 +1,6 @@
 import { StuffItem } from "@/types/stuff";
 
-// Ejemplos de cada tipo de item. Más adelante se van a cargar desde una
-// extensión de Chrome (seleccionar texto / link / imagen y compartir).
+// Ejemplos de cada tipo de item, usados como fallback si Redis no responde.
 export const stuff: StuffItem[] = [
   {
     id: "nota-1",

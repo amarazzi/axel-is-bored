@@ -28,7 +28,7 @@ function parseItem(entry: unknown): StuffItem | null {
   return null;
 }
 
-// Lee los items compartidos desde la extensión. Si Redis no está
+// Lee los items guardados en Redis. Si Redis no está
 // configurado (o falla), cae al data file estático — mismo patrón que
 // rss.ts/goodreads.ts con sus fallbacks.
 export async function fetchStuffItems(): Promise<StuffItem[]> {

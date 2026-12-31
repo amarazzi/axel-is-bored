@@ -58,7 +58,7 @@ function BookCard({ item, locale }: { item: BookItem; locale: Locale }) {
             style={{ borderRadius: "var(--radius-md)", opacity: 0.92 }}
           />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element -- portada subida desde la extensión (data URL o URL externa), no se puede pasar por next/image
+          // eslint-disable-next-line @next/next/no-img-element -- portada externa (Goodreads) o data URL, no se puede pasar por next/image
           <img
             src={item.coverImageUrl}
             alt={`${item.title} cover`}

@@ -132,8 +132,7 @@ function cleanAlbumTitle(title: string | undefined): string | undefined {
 }
 
 // Completa título/artista/arte del álbum desde los meta tags Open Graph
-// de la página de Spotify — server-side, así no depende de que la
-// extensión tenga permisos de fetch cross-origin contra Spotify.
+// de la página de Spotify.
 async function enrichMusicItem<T extends SongItem | AlbumItem>(item: T): Promise<T> {
   if (item.title && item.artist && item.albumImageUrl) return item;
 

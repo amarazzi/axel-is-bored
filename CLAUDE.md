@@ -34,9 +34,8 @@ src/data/
   goodreadsBaseline.ts → reviews viejas de Goodreads que la sincronización ignora
   stuff.ts        → cositas de fallback si Redis no está configurado o falla
 public/
-  covers/         → portadas de los libros migrados desde el viejo books.ts (los nuevos se suben desde la extensión y quedan en Redis)
+  covers/         → portadas de los libros migrados desde el viejo books.ts (los nuevos usan la portada de Goodreads)
   screenshots/    → capturas de proyectos
-extension/        → extensión de Chrome (MV3) para compartir cositas (ver extension/README.md)
 ```
 
 ## Convenciones
@@ -55,9 +54,9 @@ extension/        → extensión de Chrome (MV3) para compartir cositas (ver ext
 - **No hardcodear colores** — todo pasa por el sistema de temas
 
 ### Libros (dentro del feed de recomendaciones)
-- Los libros **no viven en el repo**: son un tipo más de cosita (`type: "book"` en `src/types/stuff.ts`), guardados en Redis igual que quotes/links/etc. — se agregan desde la extensión de Chrome (botón "📖 agregar libro") o solos desde Goodreads, nunca editando código
+- Los libros **no viven en el repo**: son un tipo más de cosita (`type: "book"` en `src/types/stuff.ts`), guardados en Redis igual que quotes/links/etc. — entran solos desde Goodreads (o a mano por la API), nunca editando código
 - **Sincronización con Goodreads** (`syncGoodreadsBooks` en `src/lib/cositas.ts`): al visitar `/recomendaciones` (máx. una vez cada 15 min) sube los libros del estante "read" que tengan rating y review. No duplica títulos ya cargados. El widget de Goodreads corta las reviews a ~270 caracteres
-- Campos: `title`, `author`, `rating` (1 a 5 de a 0.5), `coverImageUrl` (portada — local `/covers/x.jpg` para los migrados, o data URL subida desde la extensión para los nuevos), y opcionalmente `yearPublished`, `pages`, `review`
+- Campos: `title`, `author`, `rating` (1 a 5 de a 0.5), `coverImageUrl` (portada — local `/covers/x.jpg` para los migrados, o URL de Goodreads para los nuevos), y opcionalmente `yearPublished`, `pages`, `review`
 - `date` es la fecha en la que se comparte (se usa para ordenar dentro del feed)
 - Se ven en `/recomendaciones`, completos (review + rating) y mezclados con las películas/series
 
@@ -80,15 +79,15 @@ extension/        → extensión de Chrome (MV3) para compartir cositas (ver ext
 
 ### Recomendaciones (ex "cositas")
 - `/recomendaciones` es el feed del sitio: junta los libros (Redis) con las películas/series de Letterboxd, ordenados por fecha descendente. `/cositas` redirige ahí
-- Solo se muestran libros y películas/series. Los demás tipos (quote, link, note, etc.) siguen en Redis y la extensión todavía los puede guardar, pero `fetchFeedItems` los filtra
-- "cositas" sigue siendo el nombre interno: API, clave de Redis, env vars, `src/lib/cositas.ts` y la extensión
-- Tipos de share (extensión) en `src/types/stuff.ts`: `quote` / `link` / `note` / `image` / `video` / `song` / `album` / `book`. Tipo unificado del feed en `src/types/feed.ts` (`FeedItem` = `BookItem` | `FilmFeedItem`, agrega `film` ya que es la única fuente externa al Redis)
+- Solo se muestran libros y películas/series. Los demás tipos (quote, link, note, etc.) siguen en Redis y la API todavía los acepta, pero `fetchFeedItems` los filtra
+- "cositas" sigue siendo el nombre interno: API, clave de Redis, env vars y `src/lib/cositas.ts`
+- Tipos de ítem guardables en `src/types/stuff.ts`: `quote` / `link` / `note` / `image` / `video` / `song` / `album` / `book`. Tipo unificado del feed en `src/types/feed.ts` (`FeedItem` = `BookItem` | `FilmFeedItem`, agrega `film` ya que es la única fuente externa al Redis)
 - `src/lib/feed.ts` (`fetchFeedItems`) hace el `Promise.all` de `fetchStuffItems` + `fetchLetterboxdFilms` y devuelve el array ya ordenado — es lo único que debe llamar `app/recomendaciones/page.tsx`
 - `src/lib/cositas.ts` lee de Upstash Redis (`fetchStuffItems`) y cae a `src/data/stuff.ts` si no hay env vars o falla — mismo patrón que el RSS/Goodreads
-- La extensión de Chrome en `extension/` escribe vía `POST /api/cositas` (`src/app/api/cositas/route.ts`), autenticado con header `Authorization: Bearer <COSITAS_API_SECRET>`
+- `POST /api/cositas` y `DELETE /api/cositas?id=<id>` (`src/app/api/cositas/route.ts`) sirven para cargar o borrar un ítem a mano, autenticados con header `Authorization: Bearer <COSITAS_API_SECRET>`. Los usaba la extensión de Chrome, que se eliminó el 31/12/2026 (está en el historial de git)
 - Los chips de filtro en `RecomendacionesContent.tsx` son single-select (mismo mecanismo ARIA tablist/tab que el viejo `TabToggle` de Recomendaciones), nunca multi-select
 - `/recomendaciones` es `dynamic = "force-dynamic"` para reflejar lo compartido al instante, sin redeploy
-- Env vars necesarias en Vercel: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `COSITAS_API_SECRET` — setup completo en `extension/README.md`
+- Env vars necesarias en Vercel: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `COSITAS_API_SECRET`. Las dos primeras salen de la base en https://console.upstash.com; el secret se genera con `openssl rand -hex 32`. Redeployar para que tomen efecto
 
 ## Cosas que NO tocar sin entender por qué
 

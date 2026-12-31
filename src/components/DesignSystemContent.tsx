@@ -496,8 +496,8 @@ function StuffCardDemo({ locale }: { locale: Locale }) {
           <StarsDemo />
           <p className="t-accent2" style={{ fontSize: "0.72rem", fontWeight: 300, lineHeight: 1.6 }}>
             {locale === "en"
-              ? "Book / Film — cover + star rating + review, no border. Lives in the recommendations feed; books come from Goodreads or the Chrome extension (stored in Redis), films come from Letterboxd."
-              : "Libro / Película — portada + rating de estrellas + review, sin borde. Vive en el feed de recomendaciones; los libros vienen de Goodreads o de la extensión de Chrome (se guardan en Redis), las películas vienen de Letterboxd."}
+              ? "Book / Film — cover + star rating + review, no border. Lives in the recommendations feed; books come from Goodreads (stored in Redis), films come from Letterboxd."
+              : "Libro / Película — portada + rating de estrellas + review, sin borde. Vive en el feed de recomendaciones; los libros vienen de Goodreads (se guardan en Redis), las películas vienen de Letterboxd."}
           </p>
         </div>
       </div>

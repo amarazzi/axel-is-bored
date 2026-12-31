@@ -30,7 +30,7 @@ export interface ImageItem {
   id: string;
   type: "image";
   date: string;
-  // Path local (/screenshots/x.png) o URL externa compartida desde la extensión.
+  // Path local (/screenshots/x.png) o URL externa.
   imageUrl: string;
   caption?: string;
   caption_en?: string;
@@ -83,7 +83,7 @@ export interface BookItem {
   rating: 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5;
   review?: string;
   review_en?: string;
-  // Path local (/covers/x.jpg) o URL externa/data URL subida desde la extensión.
+  // Path local (/covers/x.jpg) o URL externa (Goodreads) o data URL.
   coverImageUrl: string;
 }
 
