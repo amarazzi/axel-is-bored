@@ -1,8 +1,13 @@
 import { Redis } from "@upstash/redis";
 import { stuff as fallbackStuff } from "@/data/stuff";
-import { StuffItem } from "@/types/stuff";
+import { goodreadsBaseline } from "@/data/goodreadsBaseline";
+import { fetchReadBooks } from "@/lib/goodreads";
+import { BookItem, StuffItem } from "@/types/stuff";
 
 const REDIS_KEY = "cositas:items";
+const GOODREADS_SEEN_KEY = "cositas:goodreads:seen";
+const GOODREADS_THROTTLE_KEY = "cositas:goodreads:throttle";
+const GOODREADS_THROTTLE_SECONDS = 15 * 60;
 
 function getRedis(): Redis | null {
   const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -61,4 +66,67 @@ export async function removeStuffItem(id: string): Promise<boolean> {
     }
   }
   return false;
+}
+
+function normalizeTitle(title: string): string {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+// Sube a cositas los libros marcados como leídos en Goodreads que ya tengan
+// rating y review. Corre después de responder una visita a /cositas, como
+// mucho una vez cada 15 minutos. Cada libro se importa una sola vez: si
+// después se borra de cositas no vuelve, y si se edita la review en Goodreads
+// no se actualiza.
+export async function syncGoodreadsBooks(): Promise<void> {
+  const redis = getRedis();
+  if (!redis) return;
+
+  try {
+    const acquired = await redis.set(GOODREADS_THROTTLE_KEY, 1, { nx: true, ex: GOODREADS_THROTTLE_SECONDS });
+    if (!acquired) return;
+
+    const candidates = (await fetchReadBooks()).filter(
+      (book) => book.rating > 0 && book.review && !goodreadsBaseline.has(book.reviewId)
+    );
+    if (candidates.length === 0) return;
+
+    // Lectura directa (sin el fallback de fetchStuffItems): si Redis falla
+    // hay que cortar acá, no seguir sin saber qué libros ya están cargados.
+    const raw = await redis.lrange<unknown>(REDIS_KEY, 0, -1);
+    const existingTitles = new Set(
+      raw
+        .map(parseItem)
+        .filter((item): item is BookItem => item?.type === "book")
+        .map((item) => normalizeTitle(item.title))
+    );
+
+    for (const book of candidates) {
+      // SADD es atómico: solo quien lo agrega primero sube el libro.
+      const claimed = await redis.sadd(GOODREADS_SEEN_KEY, book.reviewId);
+      if (!claimed || existingTitles.has(normalizeTitle(book.title))) continue;
+
+      try {
+        await pushStuffItem({
+          id: `goodreads-${book.reviewId}`,
+          type: "book",
+          date: new Date().toISOString(),
+          title: book.title,
+          author: book.author,
+          coverImageUrl: book.coverUrl,
+          rating: book.rating as BookItem["rating"],
+          review: book.review ?? undefined,
+        });
+      } catch (error) {
+        await redis.srem(GOODREADS_SEEN_KEY, book.reviewId);
+        throw error;
+      }
+    }
+  } catch (error) {
+    console.error("Falló la sincronización con Goodreads:", error);
+  }
 }

@@ -24,13 +24,14 @@ src/lib/
   i18n.ts         → todas las traducciones ES/EN
   themes.ts       → definición de temas (standard/light)
   rss.ts          → fetching del feed de Substack
-  goodreads.ts    → fetching del libro que se está leyendo (currently-reading shelf)
+  goodreads.ts    → fetching del libro que se está leyendo y de los leídos (widget público, el RSS ya no existe)
   letterboxd.ts   → fetching de películas/series vistas desde el RSS de Letterboxd
   cositas.ts      → fetching/push/remove de items de cositas (Redis, incluye libros)
   feed.ts         → agrega cositas (incluye libros) + películas/series en un solo FeedItem[] (ver src/types/feed.ts)
 src/data/
   projects.ts     → datos de proyectos (agregar proyectos acá)
   posts.ts        → posts de fallback si falla el RSS
+  goodreadsBaseline.ts → reviews viejas de Goodreads que la sincronización ignora
   stuff.ts        → cositas de fallback si Redis no está configurado o falla
 public/
   covers/         → portadas de los libros migrados desde el viejo books.ts (los nuevos se suben desde la extensión y quedan en Redis)
@@ -54,7 +55,8 @@ extension/        → extensión de Chrome (MV3) para compartir cositas (ver ext
 - **No hardcodear colores** — todo pasa por el sistema de temas
 
 ### Libros (dentro del feed de cositas)
-- Los libros **no viven en el repo**: son un tipo más de cosita (`type: "book"` en `src/types/stuff.ts`), guardados en Redis igual que quotes/links/etc. — se agregan desde la extensión de Chrome (botón "📖 agregar libro"), nunca editando código
+- Los libros **no viven en el repo**: son un tipo más de cosita (`type: "book"` en `src/types/stuff.ts`), guardados en Redis igual que quotes/links/etc. — se agregan desde la extensión de Chrome (botón "📖 agregar libro") o solos desde Goodreads, nunca editando código
+- **Sincronización con Goodreads** (`syncGoodreadsBooks` en `src/lib/cositas.ts`): al visitar `/cositas` (máx. una vez cada 15 min) sube los libros del estante "read" que tengan rating y review. No duplica títulos ya cargados. El widget de Goodreads corta las reviews a ~270 caracteres
 - Campos: `title`, `author`, `rating` (1 a 5 de a 0.5), `coverImageUrl` (portada — local `/covers/x.jpg` para los migrados, o data URL subida desde la extensión para los nuevos), y opcionalmente `yearPublished`, `pages`, `review`
 - `date` es la fecha en la que se comparte (se usa para ordenar dentro del feed)
 - No existe más `/recomendaciones`: la ruta redirige a `/cositas`, donde libros y películas/series se ven completos (review + rating) mezclados con el resto de las cositas

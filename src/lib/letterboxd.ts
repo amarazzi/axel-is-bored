@@ -15,7 +15,7 @@ export interface LetterboxdFilm {
 // El feed de Letterboxd entity-encodea texto incluso dentro de CDATA
 // (ej. "Don&#039;t Follow Me"), que el XML parser no decodifica porque
 // el contenido de un CDATA es literal por spec. Lo decodificamos a mano.
-function decodeHtmlEntities(str: string): string {
+export function decodeHtmlEntities(str: string): string {
   return str
     .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
